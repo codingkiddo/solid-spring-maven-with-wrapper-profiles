@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: Solid Payments API
+  version: "1.0.0"
+  description: SOLID-principled payment demo. This file mirrors the live docs at /v3/api-docs.
+paths:
+  /api/orders/pay:
+    post:
+      summary: Pay an order
+      description: Charges the selected payment method and notifies the customer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayOrderRequest'
+      responses:
+        "200":
+          description: Payment processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentReceiptResponse'
+        "400":
+          description: Bad request
+        "422":
+          description: Validation error
+components:
+  schemas:
+    PayOrderRequest:
+      type: object
+      required: [orderId, customerEmail, customerPhone, description, paymentType, amountInPaise, currency]
+      properties:
+        orderId: { type: string, example: ORD-1001 }
+        customerEmail: { type: string, example: alice@example.com }
+        customerPhone: { type: string, example: "+919999999999" }
+        description: { type: string, example: Wireless Router }
+        paymentType:
+          type: string
+          enum: [CARD, UPI, NETBANKING]
+          example: CARD
+        amountInPaise: { type: integer, format: int64, example: 499900, minimum: 1 }
+        currency: { type: string, example: INR }
+    PaymentReceiptResponse:
+      type: object
+      properties:
+        success: { type: boolean, example: true }
+        transactionId: { type: string, example: CARD-123456789 }
+        message: { type: string, example: Charged via card }

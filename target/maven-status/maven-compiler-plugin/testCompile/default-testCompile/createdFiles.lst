@@ -1,0 +1,4 @@
+com/example/solid/app/OrderServiceCardTest.class
+com/example/solid/adapters/LspSubstitutionTest.class
+com/example/solid/app/PaymentIntegrationTest.class
+com/example/solid/adapters/LspSubstitutionTest$FakeProcessor.class
